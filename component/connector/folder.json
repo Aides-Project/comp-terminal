@@ -1,0 +1,40 @@
+{
+  "operations": [
+    {
+      "id": "location",
+      "name": "Show the working folder",
+      "description": "Print the physical path of the selected folder using pwd -P.",
+      "input": { "type": "object", "properties": {}, "additionalProperties": false },
+      "output": {
+        "type": "object",
+        "properties": {
+          "exitCode": { "type": "integer", "enum": [0] },
+          "output": { "type": "string", "maxLength": 65536 }
+        },
+        "required": ["exitCode", "output"],
+        "additionalProperties": false
+      },
+      "availability": ["view"],
+      "effects": ["read", "execute"],
+      "execution": { "adapter": "cli", "program": "/bin/pwd", "arguments": ["-P"] }
+    },
+    {
+      "id": "entries",
+      "name": "List visible entries",
+      "description": "List visible names at the selected folder's top level using ls -1.",
+      "input": { "type": "object", "properties": {}, "additionalProperties": false },
+      "output": {
+        "type": "object",
+        "properties": {
+          "exitCode": { "type": "integer", "enum": [0] },
+          "output": { "type": "string", "maxLength": 65536 }
+        },
+        "required": ["exitCode", "output"],
+        "additionalProperties": false
+      },
+      "availability": ["view"],
+      "effects": ["read", "execute"],
+      "execution": { "adapter": "cli", "program": "/bin/ls", "arguments": ["-1"] }
+    }
+  ]
+}

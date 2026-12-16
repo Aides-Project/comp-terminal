@@ -1,0 +1,30 @@
+{
+  "title": "Inspect folder",
+  "accessibility": "Check the selected folder on the Mac running Aides Server",
+  "layout": [
+    { "type": "text", "text": "Commands run on the Mac hosting this workspace. Review the selected folder before approving either command." },
+    {
+      "type": "group",
+      "title": "Working folder",
+      "children": [
+        { "type": "code", "text": "/bin/pwd -P" },
+        { "type": "button", "title": "Show folder path", "action": "show" }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Visible entries",
+      "children": [
+        { "type": "code", "text": "/bin/ls -1" },
+        { "type": "text", "text": "Only the top level is listed. Names beginning with a dot are hidden." },
+        { "type": "button", "title": "List entries", "action": "list" }
+      ]
+    }
+  ],
+  "actions": [
+    { "id": "show", "name": "Show folder path", "operation": "location", "input": {} },
+    { "id": "list", "name": "List entries", "operation": "entries", "input": {} }
+  ],
+  "emptyState": "Choose a command to inspect the selected folder.",
+  "errorState": "Check the folder binding and allowed operations. Execution requires the macOS isolation service."
+}

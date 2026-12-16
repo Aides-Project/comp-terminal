@@ -1,12 +1,26 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "terminal",
+  "name": "Terminal",
+  "description": "Check the working folder and list its visible entries using two fixed macOS commands.",
   "version": "1.0.0",
   "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "keywords": ["terminal", "folder", "macOS"],
+  "connectors": [
+    {
+      "id": "folder",
+      "name": "Local folder",
+      "entry": "connector/folder.json",
+      "description": "Choose one folder on the Mac running Aides Server."
+    }
+  ],
+  "views": [
+    {
+      "id": "inspect",
+      "name": "Inspect folder",
+      "entry": "views/inspect.json",
+      "requires": ["connector:folder"]
+    }
   ]
 }

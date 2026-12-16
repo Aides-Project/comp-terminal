@@ -1,18 +1,39 @@
-# Writing
+# Terminal for Aides
 
-This Aides component edits a supplied paragraph. Install the validated ZIP locally, enable Edit prose in one Area and select it in a Chat. Try the synthetic paragraph in [the fixture](test/fixtures/edit.json). The Skill needs no network, script or file permission.
+Inspect one folder on the Mac that hosts your workspace. The **Inspect folder** view provides two buttons. Opening or refreshing the view runs nothing.
 
-## Develop a component
+| Button | Command | Result |
+| --- | --- | --- |
+| Show folder path | `/bin/pwd -P` | The physical path of the bound folder |
+| List entries | `/bin/ls -1` | Visible names on the first level, one per line |
 
-Create a repository with **Use this template**. Clone the generated repository and use Node.js 24.12 or later for development. Read [AGENTS.md](AGENTS.md) for the full checklist. Keep all runtime files under component/ and all development files outside it.
+## Use
+
+1. Use Aides 0.5.0 or later on macOS. Import a verified component ZIP on the host.
+2. Add **Local folder** to your Area. Choose a folder on the host Mac and enable the operations you need. Name the binding after the folder so you can recognize it.
+3. Add **Inspect folder** in that Area and select the binding.
+4. Click a command. Review the request and approve it only if it refers to your chosen folder. A successful command returns its exit code and text. A successful listing can be empty.
+
+The host controls the directory, approval and isolation. Commands accept no input arguments from the page. There is no shell, file content read, network access or background trigger. A paired device can show results from the host. Paths and names can reveal personal information, so bind only folders you intend to inspect from that workspace.
+
+If you move or replace the folder, select it again and update the view binding. Aides can refuse a command when isolation is unavailable or the listing exceeds 64 KiB. Removing this component leaves the original folder intact.
+
+## Development
+
+Use Node.js 24.12 or later. Check the shared tools out at the same revision as the workflow.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
 git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
 node .aides-tools/cli/index.mts validate
+node .aides-tools/cli/index.mts inspect
 node --test test/*.test.mjs
 node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/main/specifications/v1) for capabilities and package limits.
+The package is `dist/terminal-1.0.0.zip`. For an offline native preview, run `AidesDesktop --component-preview "$PWD/component/views/inspect.json" --state normal` and repeat with empty, error and denied. Previewing the two buttons does not launch commands.
+
+For a host test, create a temporary directory with two ordinary files and one dotfile. Install the ZIP in a fresh workspace, bind the directory, check the printed path and verify that the listing omits the dotfile. Decline an approval, then issue a new request and approve it. Replace the directory before approving another request and verify refusal. Uninstall and check the files are still intact.
+
+See [the public specification](https://github.com/Aides-Project/components/tree/main/specifications/v1) and [the development checklist](AGENTS.md).

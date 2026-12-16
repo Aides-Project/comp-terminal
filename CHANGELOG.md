@@ -2,4 +2,5 @@
 
 ## 1.0.0
 
-- Add the Edit prose Skill and a synthetic preservation example.
+- Add a native folder inspector with fixed, individually authorized macOS commands.
+- Limit both operations to explicit view actions and bounded successful results.
