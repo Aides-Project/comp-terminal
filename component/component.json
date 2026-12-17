@@ -3,8 +3,8 @@
   "id": "terminal",
   "name": "Terminal",
   "description": "Check the working folder and list its visible entries using two fixed macOS commands.",
-  "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
+  "version": "1.1.0",
+  "minAidesVersion": "0.6.0",
   "license": "MIT",
   "keywords": ["terminal", "folder", "macOS"],
   "connectors": [

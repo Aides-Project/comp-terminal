@@ -47,3 +47,8 @@ test('Only successful bounded output is a result. Empty directories are valid.',
     assert.ok(!accepted({exitCode:0,output:'x'.repeat(65537)}))
   }
 })
+
+test('Output formats only follow the corresponding explicit operation',()=>{
+  const results=page.layout.filter(item=>item.type==='result')
+  assert.deepEqual(results.map(item=>[item.action,item.columns.output.format]),[['show','path'],['list','lines']])
+})
