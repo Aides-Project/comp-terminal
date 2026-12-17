@@ -27,6 +27,7 @@ git clone https://github.com/Aides-Project/components.git .aides-tools
 git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
 node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts inspect
+node .aides-tools/cli/index.mts test
 node --test test/*.test.mjs
 node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
@@ -37,3 +38,11 @@ The package is `dist/terminal-1.0.0.zip`. For an offline native preview, run `Ai
 For a host test, create a temporary directory with two ordinary files and one dotfile. Install the ZIP in a fresh workspace, bind the directory, check the printed path and verify that the listing omits the dotfile. Decline an approval, then issue a new request and approve it. Replace the directory before approving another request and verify refusal. Uninstall and check the files are still intact.
 
 See [the public specification](https://github.com/Aides-Project/components/tree/main/specifications/v1) and [the development checklist](AGENTS.md).
+
+## Distribution
+
+In an Aides version with signed catalog support, open **Settings → Components** and look for this package in the current official list. Check the source and version before confirming. Enable entries separately in an Area. A local ZIP creates an independent installation.
+
+Only a release maintainer may tag a reviewed commit on the protected default branch. Use a stable vX.Y.Z tag matching the manifest. Tag checks use read-only access. The [central publisher](https://github.com/Aides-Project/components/tree/main/registry) verifies the source identity, tag, commit and successful checks before signing a recommendation. A tag alone does not make the package available. Do not upload assets manually or move an existing tag.
+
+Forks outside Aides-Project publish their own GitHub Release with a verified ZIP and SHA-256 file. They use no official registry credentials and inherit no user permissions.
