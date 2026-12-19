@@ -1,53 +1,74 @@
 {
-  "title":"Inspect folder",
-  "accessibility":"Check the selected folder on the Mac running Aides Server",
-  "layout":[
-    {"type":"binding","title":"Bound folder"},
+  "title": "@l10n:inspect.title",
+  "accessibility": "@l10n:inspect.accessibility",
+  "layout": [
     {
-      "type":"text",
-      "text":"Commands run on the Mac hosting this workspace. Review the selected folder before approving either command."
+      "type": "binding",
+      "title": "@l10n:inspect.folder"
     },
     {
-      "type":"row",
-      "children":[
-        {"type":"button","title":"Show folder path","action":"show"},
-        {"type":"button","title":"List entries","action":"list"}
+      "type": "text",
+      "text": "@l10n:inspect.help"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:inspect.showPath",
+          "action": "show"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:inspect.list",
+          "action": "list"
+        }
       ]
     },
     {
-      "type":"result",
-      "title":"Folder path",
-      "action":"show",
-      "fields":["output"],
-      "columns":{"output":{"label":"Path","format":"path"}}
+      "type": "result",
+      "title": "@l10n:inspect.path",
+      "action": "show",
+      "fields": [
+        "output"
+      ],
+      "columns": {
+        "output": {
+          "label": "@l10n:inspect.pathLabel",
+          "format": "path"
+        }
+      }
     },
     {
-      "type":"result",
-      "title":"Visible entries",
-      "action":"list",
-      "fields":["output"],
-      "columns":{"output":{"label":"Name","format":"lines"}}
+      "type": "result",
+      "title": "@l10n:inspect.entries",
+      "action": "list",
+      "fields": [
+        "output"
+      ],
+      "columns": {
+        "output": {
+          "label": "@l10n:inspect.name",
+          "format": "lines"
+        }
+      }
     }
   ],
-  "actions":[
-    {"id":"show","name":"Show folder path","operation":"location","input":{}},
-    {"id":"list","name":"List entries","operation":"entries","input":{}}
+  "actions": [
+    {
+      "id": "show",
+      "name": "@l10n:inspect.showPath",
+      "operation": "location",
+      "input": {}
+    },
+    {
+      "id": "list",
+      "name": "@l10n:inspect.list",
+      "operation": "entries",
+      "input": {}
+    }
   ],
-  "emptyState":"Choose a command to inspect the selected folder.",
-  "errorState":"Check the folder binding and allowed operations. Execution requires the macOS isolation service.",
-  "presentationVersion":2,
-  "translations":{
-    "Inspect folder":"检查文件夹",
-    "Check the selected folder on the Mac running Aides Server":"检查主机 Mac 上所选的文件夹",
-    "Commands run on the Mac hosting this workspace. Review the selected folder before approving either command.":"命令在运行工作区的 Mac 上执行。批准前请核对所选文件夹。",
-    "Bound folder":"绑定文件夹",
-    "Show folder path":"显示文件夹路径",
-    "List entries":"列出内容",
-    "Folder path":"文件夹路径",
-    "Visible entries":"可见内容",
-    "Name":"名称",
-    "Path":"路径",
-    "Choose a command to inspect the selected folder.":"选择命令来检查所选文件夹。",
-    "Check the folder binding and allowed operations. Execution requires the macOS isolation service.":"请检查文件夹和操作权限。执行命令需要 macOS 隔离服务。"
-  }
+  "emptyState": "@l10n:inspect.empty",
+  "errorState": "@l10n:inspect.error",
+  "presentationVersion": 3
 }

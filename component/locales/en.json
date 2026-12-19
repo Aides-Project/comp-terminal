@@ -1,0 +1,23 @@
+{
+  "component.name": "Terminal",
+  "component.description": "Check the working folder and list its visible entries using two fixed macOS commands.",
+  "connector.folder.name": "Local folder",
+  "connector.folder.description": "Choose one folder on the Mac running Aides Server.",
+  "view.inspect.name": "Inspect folder",
+  "inspect.title": "Inspect folder",
+  "inspect.accessibility": "Check the selected folder on the Mac running Aides Server",
+  "inspect.folder": "Bound folder",
+  "inspect.help": "Commands run on the Mac hosting this workspace. Review the selected folder before approving either command.",
+  "inspect.showPath": "Show folder path",
+  "inspect.list": "List entries",
+  "inspect.path": "Folder path",
+  "inspect.pathLabel": "Path",
+  "inspect.entries": "Visible entries",
+  "inspect.name": "Name",
+  "inspect.empty": "Choose a command to inspect the selected folder.",
+  "inspect.error": "Check the folder binding and allowed operations. Execution requires the macOS isolation service.",
+  "ui.filter": "Filter",
+  "ui.no_results": "No results",
+  "ui.no_visible_entries": "No visible entries",
+  "ui.copy": "Copy"
+}
