@@ -31,7 +31,10 @@ test('The two process grants cover only fixed arguments on the host folder', () 
   for (const op of operations) {
     assert.deepEqual(op.input,{type:'object',properties:{},additionalProperties:false})
     assert.deepEqual(op.effects,['read','execute'])
-    assert.deepEqual(op.availability,['view'])
+    assert.deepEqual(op.availability,['view','agent'])
+    assert.ok(op.examples.some(value => /[一-龥]/u.test(value)))
+    assert.ok(op.examples.some(value => /^[A-Z]/.test(value)))
+    assert.equal(manifest.minAidesVersion,'0.8.0')
     assert.equal(op.connection,undefined)
   }
 })

@@ -2,6 +2,9 @@
   "operations": [
     {
       "id": "location",
+      "aliases": ["pwd", "工作目录", "文件夹路径"],
+      "keywords": ["Terminal", "终端", "host", "主机"],
+      "examples": ["Show the path of the bound folder", "查看主机选定目录的路径"],
       "name": "Show the working folder",
       "description": "Print the physical path of the selected folder using pwd -P.",
       "input": { "type": "object", "properties": {}, "additionalProperties": false },
@@ -14,12 +17,15 @@
         "required": ["exitCode", "output"],
         "additionalProperties": false
       },
-      "availability": ["view"],
+      "availability": ["view", "agent"],
       "effects": ["read", "execute"],
       "execution": { "adapter": "cli", "program": "/bin/pwd", "arguments": ["-P"] }
     },
     {
       "id": "entries",
+      "aliases": ["ls", "列出文件", "查看目录"],
+      "keywords": ["Terminal", "终端", "folder", "visible entries", "文件夹内容"],
+      "examples": ["List visible entries in the selected folder", "列出主机文件夹中的可见项目"],
       "name": "List visible entries",
       "description": "List visible names at the selected folder's top level using ls -1.",
       "input": { "type": "object", "properties": {}, "additionalProperties": false },
@@ -32,7 +38,7 @@
         "required": ["exitCode", "output"],
         "additionalProperties": false
       },
-      "availability": ["view"],
+      "availability": ["view", "agent"],
       "effects": ["read", "execute"],
       "execution": { "adapter": "cli", "program": "/bin/ls", "arguments": ["-1"] }
     }
