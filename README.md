@@ -88,14 +88,14 @@ and repeat with empty, error and denied. Previewing the two buttons does
 not launch commands.
 
 For a host test, create a temporary directory with two ordinary files and one dotfile.
-Use the [isolated developer flow](https://github.com/Aides-Project/components/blob/e1337eb75ffa3eab055106543100abb69d5bdae2/docs/development.md#reproduce-an-isolated-installation)
+Use the [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
 to install `dist/terminal-1.3.0.zip` in a disposable debug AidesServer
 workspace. Bind the directory, check the printed path and verify that the
 listing omits the dotfile. Decline an approval, then issue a new request
 and approve it. Replace the directory before approving another request and
 verify refusal. Uninstall and check the files are still intact.
 
-See [the public specification](https://github.com/Aides-Project/components/tree/e1337eb75ffa3eab055106543100abb69d5bdae2/specifications/v1) and [the development checklist](AGENTS.md).
+See [the public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1) and [the development checklist](AGENTS.md).
 
 ### Component languages
 
@@ -112,7 +112,7 @@ case, document permission and compatibility changes and update the
 
 Only a release maintainer may tag a reviewed commit on the protected default
 branch. Use a stable `vX.Y.Z` tag matching the manifest. Tag checks use read-only
-access. The [central publisher](https://github.com/Aides-Project/components/tree/e1337eb75ffa3eab055106543100abb69d5bdae2/registry)
+access. The [central publisher](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/registry)
 verifies source identity, tag, commit and successful checks before signing a
 recommendation. A tag alone does not make a package available. Official
 GitHub Releases provide release notes only. Install through the signed
