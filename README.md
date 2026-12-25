@@ -1,28 +1,70 @@
 # Terminal for Aides
 
-Development version 1.3.0 requires Aides 0.8.0 on the host and a paired app with native presentation 3. The published 1.0.0 package remains available for older apps.
+## Overview
 
-Inspect one folder on the Mac that hosts your workspace. The **Inspect folder** view provides two buttons. Opening or refreshing the view runs nothing.
+Use Terminal to check which folder your Area points to and see its contents
+at a glance. The commands run on the Mac hosting your workspace, even when
+you request them from a paired device.
 
-| Button | Command | Result |
-| --- | --- | --- |
-| Show folder path | `/bin/pwd -P` | The physical path of the bound folder |
-| List entries | `/bin/ls -1` | Visible names on the first level, one per line |
+## Features
 
-## Use
+- **Show folder path** runs `/bin/pwd -P` to display the folder’s physical path.
+- **List entries** runs `/bin/ls -1` to display visible files and folders at
+  the top level, one name per line.
+- Ask a local Chat model in English or Simplified Chinese to propose either
+  command. You can also use **Inspect folder** without a model.
 
-1. Use Aides 0.8.0 or later on macOS. Install Terminal from the signed official catalog when this version is available.
-2. Add **Local folder** to your Area. Choose a folder on the host Mac and enable the operations you need. Name the binding after the folder so you can recognize it.
-3. Add **Inspect folder** in that Area and select the binding.
-4. Click a command. Review the request and approve it only if it refers to your chosen folder. A successful command returns its exit code and text. A successful listing can be empty.
+Opening or refreshing the view runs nothing. A successful command returns
+exit code zero and text. The view shows the text, which can be empty for a
+folder with no visible entries.
 
-The host controls the directory, approval and isolation. Commands accept no input arguments from the page. There is no shell, file content read, network access or background trigger. A paired device can show results from the host. Paths and names can reveal personal information, so bind only folders you intend to inspect from that workspace.
+## Getting started
 
-If you move or replace the folder, select it again and update the view binding. Aides can refuse a command when isolation is unavailable or the listing exceeds 64 KiB. Removing this component leaves the original folder intact.
+1. In **Components**, find Terminal in the signed official catalog. Check
+   the source and version, then confirm installation.
+2. In your Area, add **Local folder**. Choose a folder on the host Mac,
+   give the connection a recognizable name and enable the operations you need.
+3. Add **Inspect folder** to the same Area and select that connection.
+4. Click **Show folder path**. Check the host, absolute path and command on
+   the device where you made the request before approving it. Use
+   **List entries** to see the names after a separate approval.
 
-## Local chat
+If you move or replace the folder, select it again and update the connection
+in **Inspect folder**.
 
-A local model can propose these same actions in the bound Area. When multiple folders match, select one connector in Skills and references. Review the host device, absolute folder and fixed command before approving. Reject or cancel to leave the folder untouched. A failed, cancelled or unconfirmed request does not supply verified output. Cloud models cannot invoke these commands. Use the view to inspect the folder without a model.
+## Examples
+
+Suppose you select `/example/Project`, which contains `Draft notes.md`,
+a folder called `Sources` and a hidden file called `.draft`.
+**Show folder path** returns `/example/Project`. **List entries** shows
+`Draft notes.md` and `Sources`. It skips `.draft` and does not look inside `Sources`.
+
+In a Chat in that Area, try “List visible entries in the selected folder”
+or “列出主机文件夹中的可见项目”. If several folders match, choose the intended
+connector in **Skills and references** before asking again.
+
+## Requirements
+
+Terminal 1.3.0 requires Aides 0.8.0 or later on the workspace Mac and
+macOS command isolation. Paired clients need native presentation 3 for
+the view. Older hosts can use the view-only 1.0.0 package when offered by
+the catalog. No separate account is required. Only local models can
+propose commands. Cloud models cannot invoke them.
+
+## Permissions
+
+Aides needs read access to the selected folder and permission to execute
+each fixed command. Paths and names can reveal personal information on
+paired devices. Choose only a folder you want to inspect from this workspace.
+
+Each run needs your approval. The commands accept no custom arguments, open
+no shell, read no file contents and make no network requests. They cannot
+run in the background. Removing Terminal leaves the folder and its files
+intact.
+
+Aides can refuse a command if isolation is unavailable or the output exceeds
+64 KiB. A failed, cancelled or unconfirmed request supplies no verified
+output.
 
 ## Development
 
@@ -31,6 +73,7 @@ Use Node.js 24.12 or later. Check the shared tools out at the same revision as t
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
 git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
+node .aides-tools/cli/index.mts locales component
 node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts inspect
 node .aides-tools/cli/index.mts test
@@ -39,26 +82,46 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/terminal-1.3.0.zip dist/terminal-1.3.0.zip.sha256
 ~~~
 
-The package is `dist/terminal-1.3.0.zip`. For an offline native preview, run `AidesDesktop --component-preview "$PWD/component/views/inspect.json" --state normal` and repeat with empty, error and denied. Previewing the two buttons does not launch commands.
+For an offline native preview, run
+`AidesDesktop --component-preview "$PWD/component/views/inspect.json" --state normal`
+and repeat with empty, error and denied. Previewing the two buttons does
+not launch commands.
 
-For a host test, create a temporary directory with two ordinary files and one dotfile. Install the ZIP in a fresh workspace, bind the directory, check the printed path and verify that the listing omits the dotfile. Decline an approval, then issue a new request and approve it. Replace the directory before approving another request and verify refusal. Uninstall and check the files are still intact.
+For a host test, create a temporary directory with two ordinary files and one dotfile.
+Use the [isolated developer flow](https://github.com/Aides-Project/components/blob/e1337eb75ffa3eab055106543100abb69d5bdae2/docs/development.md#reproduce-an-isolated-installation)
+to install `dist/terminal-1.3.0.zip` in a disposable debug AidesServer
+workspace. Bind the directory, check the printed path and verify that the
+listing omits the dotfile. Decline an approval, then issue a new request
+and approve it. Replace the directory before approving another request and
+verify refusal. Uninstall and check the files are still intact.
 
-See [the public specification](https://github.com/Aides-Project/components/tree/main/specifications/v1) and [the development checklist](AGENTS.md).
+See [the public specification](https://github.com/Aides-Project/components/tree/e1337eb75ffa3eab055106543100abb69d5bdae2/specifications/v1) and [the development checklist](AGENTS.md).
 
-## Distribution
+### Component languages
 
-In an Aides version with signed catalog support, open **Components** and look for this package in the current official list. Check the source and version before confirming. Enable entries separately in an Area. Use an isolated development host for ZIP tests.
+The folder view uses native presentation 3. Keep complete English source
+messages in `component/locales/en.json`. Add a canonical language file such
+as `fr.json` with the same keys. Missing translations use English. Keep IDs,
+option values, paths, operation inputs and approval details unchanged.
 
-Only a release maintainer may tag a reviewed commit on the protected default branch. Use a stable vX.Y.Z tag matching the manifest. Tag checks use read-only access. The [central publisher](https://github.com/Aides-Project/components/tree/main/registry) verifies the source identity, tag, commit and successful checks before signing a recommendation. A tag alone does not make the package available. Do not upload assets manually or move an existing tag.
+## Contributing
 
-Forks outside Aides-Project publish their own GitHub Release with a verified ZIP and SHA-256 file. They use no official registry credentials and inherit no user permissions.
+Read the [contribution guide](CONTRIBUTING.md). Include a synthetic regression
+case, document permission and compatibility changes and update the
+[changelog](CHANGELOG.md). Keep generated archives out of Git.
 
-## Component languages
+Only a release maintainer may tag a reviewed commit on the protected default
+branch. Use a stable `vX.Y.Z` tag matching the manifest. Tag checks use read-only
+access. The [central publisher](https://github.com/Aides-Project/components/tree/e1337eb75ffa3eab055106543100abb69d5bdae2/registry)
+verifies source identity, tag, commit and successful checks before signing a
+recommendation. A tag alone does not make a package available. Official
+GitHub Releases provide release notes only. Install through the signed
+catalog in Aides. Never upload official assets manually or move an existing tag.
 
-The folder view uses native presentation 3. Agent actions require Aides 0.8.0. Keep complete English source messages in
-`component/locales/en.json`. Add a canonical language file such as `fr.json`
-with the same keys. Missing translations use English. Keep IDs, option values,
-paths, operation inputs, and approval details unchanged. Check coverage with
-`node .aides-tools/cli/index.mts locales component` with the pinned tools checkout.
+Independent forks outside Aides-Project publish their own GitHub Release
+with a verified ZIP and SHA-256 file. They use no official registry credentials
+and inherit no user permissions.
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/e1337eb75ffa3eab055106543100abb69d5bdae2/docs/development.md#reproduce-an-isolated-installation) for ZIP checks. Production uses only the official signed catalog.
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
