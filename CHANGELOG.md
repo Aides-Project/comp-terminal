@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 1.4.0
+
+### Added
+
+- Check the exit code for an approved folder command in chat and open the linked folder view without running the command again.
+
+### Security
+
+- Paths and file names stay out of the card and model input. Expand the task for a temporary, filtered preview on authorized devices. The same two fixed commands still require approval for every run.
+
+### Upgrade
+
+- Requires Aides 0.8.3 with chat summary support. Existing folders and permissions stay unchanged.
+
 ## 1.3.0
 
 ### Added

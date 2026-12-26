@@ -18,6 +18,16 @@ Opening or refreshing the view runs nothing. A successful command returns
 exit code zero and text. The view shows the text, which can be empty for a
 folder with no visible entries.
 
+After approval, a chat card shows the verified exit code for the command on
+the workspace Mac. Expand the task to inspect available plain text, including
+any notices about hidden or truncated lines. This preview expires within five
+minutes. Paths are hidden. The model gets only the exit code. A filename that
+looks like a command is still just text.
+
+**Open in component** returns to the matching **Inspect folder** view when
+its binding remains available. Opening the card or view never repeats a
+command. For the full path or listing, approve a new run in the view.
+
 ## Getting started
 
 1. In **Components**, find Terminal in the signed official catalog. Check
@@ -45,10 +55,10 @@ connector in **Skills and references** before asking again.
 
 ## Requirements
 
-Terminal 1.3.0 requires Aides 0.8.0 or later on the workspace Mac and
+Terminal 1.4.0 requires Aides 0.8.3 or later on the workspace Mac and
 macOS command isolation. Paired clients need native presentation 3 for
-the view. Older hosts can use the view-only 1.0.0 package when offered by
-the catalog. No separate account is required. Only local models can
+the view and the `chatSummary:1` capability. Older hosts can use a compatible
+version offered by the catalog. No separate account is required. Only local models can
 propose commands. Cloud models cannot invoke them.
 
 ## Permissions
@@ -68,18 +78,21 @@ output.
 
 ## Development
 
-Use Node.js 24.12 or later. Check the shared tools out at the same revision as the workflow.
+Use Node.js 24.12 or later. This development version needs the shared
+tools with chat summary support. The published workflow revision predates
+this feature. For local validation use a reviewed tools checkout with
+that support in `.aides-tools`. Update the workflow pins together once
+the reviewed tools are published.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
 node .aides-tools/cli/index.mts locales component
 node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts inspect
 node .aides-tools/cli/index.mts test
+node .aides-tools/cli/index.mts test component test/fixtures/contracts.json
 node --test test/*.test.mjs
 node .aides-tools/cli/index.mts package
-node .aides-tools/cli/index.mts verify dist/terminal-1.3.0.zip dist/terminal-1.3.0.zip.sha256
+node .aides-tools/cli/index.mts verify dist/terminal-1.4.0.zip dist/terminal-1.4.0.zip.sha256
 ~~~
 
 For an offline native preview, run
@@ -89,11 +102,13 @@ not launch commands.
 
 For a host test, create a temporary directory with two ordinary files and one dotfile.
 Use the [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
-to install `dist/terminal-1.3.0.zip` in a disposable debug AidesServer
+to install `dist/terminal-1.4.0.zip` in a disposable debug AidesServer
 workspace. Bind the directory, check the printed path and verify that the
 listing omits the dotfile. Decline an approval, then issue a new request
 and approve it. Replace the directory before approving another request and
-verify refusal. Uninstall and check the files are still intact.
+verify refusal. In a local-model chat, approve a listing and verify that
+its card contains only the exit code. Revoke the binding and check that
+the previous card no longer opens the view or displays the result. Uninstall and check the files are still intact.
 
 See [the public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1) and [the development checklist](AGENTS.md).
 

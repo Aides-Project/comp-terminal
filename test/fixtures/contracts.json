@@ -1,0 +1,14 @@
+[
+  {"connector":"folder","operation":"location","caller":"agent","input":{},"output":{"exitCode":0,"output":"/example/Project\n"},"expect":"accept"},
+  {"connector":"folder","operation":"entries","caller":"agent","input":{},"output":{"exitCode":0,"output":"Draft.md\n$(echo file)\n"},"expect":"accept"},
+  {"connector":"folder","operation":"entries","caller":"view","input":{},"output":{"exitCode":0,"output":""},"expect":"accept"},
+  {"connector":"folder","operation":"location","caller":"view","input":{},"output":{"exitCode":0,"output":"/example/Project\n"},"expect":"accept"},
+  {"connector":"folder","operation":"entries","caller":"agent","input":{"arguments":["-a"]},"expect":"deny"},
+  {"connector":"folder","operation":"location","caller":"agent","input":{"path":"/example/other"},"expect":"deny"},
+  {"connector":"folder","operation":"entries","caller":"view","input":{"command":"echo file"},"expect":"deny"},
+  {"connector":"folder","operation":"entries","caller":"widget","input":{},"expect":"deny"},
+  {"connector":"folder","operation":"location","caller":"background","input":{},"expect":"deny"},
+  {"connector":"folder","operation":"entries","caller":"agent","input":{},"output":{"exitCode":1,"output":"denied"},"expect":"deny"},
+  {"connector":"folder","operation":"location","caller":"agent","input":{},"output":{"exitCode":0,"output":"example","device":"unverified"},"expect":"deny"},
+  {"connector":"folder","operation":"entries","caller":"agent","input":{},"output":{"output":"exit code 0"},"expect":"deny"}
+]

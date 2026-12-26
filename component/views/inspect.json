@@ -8,6 +8,10 @@
     },
     {
       "type": "text",
+      "text": "@l10n:inspect.attribution"
+    },
+    {
+      "type": "text",
       "text": "@l10n:inspect.help"
     },
     {
@@ -30,9 +34,13 @@
       "title": "@l10n:inspect.path",
       "action": "show",
       "fields": [
+        "exitCode",
         "output"
       ],
       "columns": {
+        "exitCode": {
+          "label": "@l10n:inspect.exitCode"
+        },
         "output": {
           "label": "@l10n:inspect.pathLabel",
           "format": "path"
@@ -44,14 +52,34 @@
       "title": "@l10n:inspect.entries",
       "action": "list",
       "fields": [
+        "exitCode",
         "output"
       ],
       "columns": {
+        "exitCode": {
+          "label": "@l10n:inspect.exitCode"
+        },
         "output": {
           "label": "@l10n:inspect.name",
           "format": "lines"
         }
       }
+    }
+  ],
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "folder",
+      "operation": "location",
+      "layout": "text",
+      "fields": ["exitCode"]
+    },
+    {
+      "mode": "summary",
+      "connector": "folder",
+      "operation": "entries",
+      "layout": "text",
+      "fields": ["exitCode"]
     }
   ],
   "actions": [
