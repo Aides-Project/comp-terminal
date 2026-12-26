@@ -78,11 +78,7 @@ output.
 
 ## Development
 
-Use Node.js 24.12 or later. This development version needs the shared
-tools with chat summary support. The published workflow revision predates
-this feature. For local validation use a reviewed tools checkout with
-that support in `.aides-tools`. Update the workflow pins together once
-the reviewed tools are published.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Run these commands from the repository root.
 
 ~~~sh
 node .aides-tools/cli/index.mts locales component
@@ -101,7 +97,7 @@ and repeat with empty, error and denied. Previewing the two buttons does
 not launch commands.
 
 For a host test, create a temporary directory with two ordinary files and one dotfile.
-Use the [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
+Use the [isolated developer flow](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation)
 to install `dist/terminal-1.4.0.zip` in a disposable debug AidesServer
 workspace. Bind the directory, check the printed path and verify that the
 listing omits the dotfile. Decline an approval, then issue a new request
@@ -110,7 +106,7 @@ verify refusal. In a local-model chat, approve a listing and verify that
 its card contains only the exit code. Revoke the binding and check that
 the previous card no longer opens the view or displays the result. Uninstall and check the files are still intact.
 
-See [the public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1) and [the development checklist](AGENTS.md).
+See [the public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1) and [the development checklist](AGENTS.md).
 
 ### Component languages
 
@@ -127,7 +123,7 @@ case, document permission and compatibility changes and update the
 
 Only a release maintainer may tag a reviewed commit on the protected default
 branch. Use a stable `vX.Y.Z` tag matching the manifest. Tag checks use read-only
-access. The [central publisher](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/registry)
+access. The [central publisher](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/registry)
 verifies source identity, tag, commit and successful checks before signing a
 recommendation. A tag alone does not make a package available. Official
 GitHub Releases provide release notes only. Install through the signed
